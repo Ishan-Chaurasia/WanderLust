@@ -1,0 +1,110 @@
+<style>
+  /* --- Base Search Bar CSS --- */
+  .search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .search-btn:hover {
+    background-color: #b2333b;
+    color: #fff;
+  }
+  .search-btn i {
+    display: inline;
+    margin-left: 0.5rem;
+  }
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 0.8rem;
+  }
+
+  /* --- NEW: Fixed Top Anchoring for Search Bar --- */
+  .search-absolute-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /* Centers horizontally only */
+    top: 10px; /* Anchors it 10px from the top, keeping it perfectly in the top row */
+    z-index: 1050;
+  }
+
+  /* --- Mobile & Mid-Screen Adjustments --- */
+  @media (max-width: 767px) {
+    .navbar-collapse {
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid #ebeeef; 
+    }
+    .search-inp {
+      padding: 0.5rem 1rem;
+      width: 150px; 
+    }
+    .search-btn span {
+      display: none;
+    }
+    .search-btn i {
+      margin-left: 0;
+    }
+    /* Fine-tune vertical position on mobile so it lines up with the hamburger button */
+    .search-absolute-center {
+      top: 12px; 
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid position-relative">
+    
+    <!-- 1. LEFT SIDE: Logo & Desktop Explore Link -->
+    <div class="d-flex align-items-center">
+      <a class="navbar-brand m-0 me-3" href="/listings">
+        <i class="fa-regular fa-compass"></i>
+      </a>
+      <a class="nav-link d-none d-md-block" href="/listings">Explore</a>
+    </div>
+
+    <!-- 2. CENTER SIDE: Anchored to Top, Horizontally Centered -->
+    <div class="search-absolute-center">
+      <form class="d-flex m-0" role="search">
+        <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" aria-label="Search"/>
+        <button class="btn search-btn" type="submit">
+          <span>Search</span><i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- 3. TOGGLER: Mobile Hamburger Button -->
+    <button 
+      class="navbar-toggler ms-auto" 
+      type="button" 
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 4. RIGHT SIDE & MOBILE DROPDOWN -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto text-start align-items-md-center">
+        
+        <!-- Mobile Only Explore Link -->
+        <a class="nav-link d-md-none" href="/listings">Explore</a>
+        
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        
+        <% if(!currUser) { %>
+          <a class="nav-link" href="/signup"><b>Signup</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+        
+        <% if(currUser) { %>
+          <a class="nav-link" href="/logout"><b>Logout</b></a>
+        <% } %>
+      </div>
+    </div>
+    
+  </div>
+</nav>
